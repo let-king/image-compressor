@@ -1,0 +1,105 @@
+:root {
+  /* ========== 主色调 ========== */
+  --color-primary: #E8B4B8;
+  --color-primary-light: #F0C8CA;
+  --color-primary-dark: #D4949A;
+  --color-secondary: #6B8CAE;
+  --color-secondary-light: #8BA7C4;
+
+  /* ========== 背景色 ========== */
+  --color-bg-page: #FAF7F2;
+  --color-bg-block: #F5F2ED;
+  --color-bg-card: #FFFFFF;
+  --color-bg-nav: #2D3436;
+
+  /* ========== 文字色 ========== */
+  --color-text-primary: #4A4A4A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #9A9A9A;
+  --color-text-light: #FFFFFF;
+
+  /* ========== 功能色 ========== */
+  --color-success: #7EC8A3;
+  --color-warning: #E5A84B;
+  --color-error: #E07A7A;
+  --color-info: #7AB8E5;
+
+  /* ========== 边框色 ========== */
+  --color-border: #E8E8E8;
+  --color-border-light: #F0F0F0;
+
+  /* ========== 间距系统 (8px) ========== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ========== 圆角系统 ========== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* ========== 阴影系统 ========== */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+  --shadow-primary: 0 4px 12px rgba(232,180,184,0.3);
+  --shadow-primary-hover: 0 8px 20px rgba(232,180,184,0.4);
+
+  /* ========== 动画时长 ========== */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+
+  /* ========== 缓动函数 ========== */
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0.0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ========== 字体系统 ========== */
+  --font-family-cn: 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
+  --font-family-en: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-number: 'DM Sans', 'Poppins', sans-serif;
+
+  /* ========== 字体大小 ========== */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+
+  /* ========== 行高 ========== */
+  --leading-tight: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+}
+
+/* ========== 暗色主题 ========== */
+[data-theme="dark"] {
+  --color-bg-page: #1A1A1A;
+  --color-bg-block: #242424;
+  --color-bg-card: #2D2D2D;
+  --color-bg-nav: #1A1A1A;
+
+  --color-text-primary: rgba(255,255,255,0.9);
+  --color-text-secondary: rgba(255,255,255,0.7);
+  --color-text-muted: rgba(255,255,255,0.5);
+
+  --color-border: #404040;
+  --color-border-light: #353535;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.25);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.3);
+}
