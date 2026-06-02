@@ -1,0 +1,32 @@
+{
+  "$schema": "https://allayer.dev/schema/skill.v1.json",
+  "id": "review-vue-code",
+  "type": "skill",
+  "name": "Review Vue Code",
+  "version": "1.0.0",
+  "summary": "针对 Vue 3 代码执行评审",
+  "description": "依据 Vue 3 Composition 规范与评审清单审查 Vue 组件代码。",
+  "tags": ["review", "vue3"],
+  "source": { "type": "builtin", "package": "@allayer/core", "version": "1.0.0" },
+  "dependsOn": ["code-review-checklist"],
+  "targets": ["frontend-web"],
+  "frameworks": ["vue3"],
+  "status": "stable",
+  "recommendedAgents": ["code-reviewer"],
+  "inputs": [
+    { "name": "diff", "type": "string", "required": true, "description": "待评审的 Vue 代码或 diff" }
+  ],
+  "outputs": [
+    { "name": "reviewNotes", "type": "markdown", "description": "评审意见" }
+  ],
+  "workflow": [
+    "检查是否使用 Composition API、有无 this 残留",
+    "检查 ref/reactive/computed 使用是否合理",
+    "检查模板逻辑是否过重",
+    "对照评审清单给出阻塞项与建议项"
+  ],
+  "constraints": [
+    "区分阻塞性问题与改进建议",
+    "引用具体规则编号说明问题"
+  ]
+}

@@ -1,4 +1,5 @@
 @import './variables.css';
+@import './components.css';
 @import './transitions.css';
 
 * {
@@ -11,14 +12,53 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#app {
+  min-height: 100vh;
 }
 
 body {
   font-family: var(--font-family-cn);
   color: var(--color-text-primary);
-  background: linear-gradient(180deg, var(--color-bg-page) 0%, #F0E8DC 100%);
-  min-height: 100vh;
+  background-color: var(--color-bg-page);
+  background-image: linear-gradient(180deg, var(--color-bg-page) 0%, #F0E8DC 100%);
+  background-attachment: fixed;
   line-height: var(--leading-relaxed);
+  transition:
+    color 400ms var(--ease-out),
+    background-color 400ms var(--ease-out);
+}
+
+/* 暗色主题背景渐变 */
+[data-theme="dark"] body {
+  background-image: linear-gradient(180deg, #1A1A1A 0%, #131313 100%);
+}
+
+/* ===== 全局主题过渡（按规范 400ms） ===== */
+:root {
+  --theme-transition: background-color 400ms var(--ease-out),
+                      color 400ms var(--ease-out),
+                      border-color 400ms var(--ease-out),
+                      box-shadow 400ms var(--ease-out);
+}
+
+body,
+.card,
+.btn-primary,
+.btn-secondary,
+.btn-text,
+.btn-icon,
+input,
+select,
+textarea,
+header,
+aside,
+main {
+  transition: var(--theme-transition);
 }
 
 /* ===== 滚动条样式 ===== */
@@ -32,21 +72,29 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-border);
   border-radius: var(--radius-full);
+  transition: background var(--duration-fast) var(--ease-out);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-muted);
 }
 
+/* Firefox 滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
 /* ===== 选择文本颜色 ===== */
 ::selection {
-  background: rgba(232,180,184,0.3);
+  background: rgba(232, 180, 184, 0.3);
   color: var(--color-text-primary);
 }
 
-/* ===== 焦点样式 ===== */
+/* ===== 焦点样式（按规范 2px 樱花粉 + 2px offset） ===== */
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* ===== 链接样式 ===== */
@@ -60,14 +108,84 @@ a:hover {
   text-decoration: underline;
 }
 
-/* ===== 工具类 ===== */
+/* ===== 通用工具类 ===== */
 .text-gradient {
   background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
 }
 
 .glow-primary {
-  box-shadow: 0 0 40px rgba(232,180,184,0.3);
+  box-shadow: 0 0 40px rgba(232, 180, 184, 0.3);
+}
+
+.glow-primary-strong {
+  box-shadow: 0 0 40px rgba(232, 180, 184, 0.5);
+}
+
+.text-strok {
+  -webkit-text-stroke: 1px var(--color-text-primary);
+  -webkit-text-fill-color: transparent;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(232, 180, 184, 0.5);
+}
+
+/* ===== 文本层级工具类（按规范 3.2） ===== */
+.h1 {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+}
+.h2 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+.h3 {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+.body {
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+.helper {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+.micro {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* 数字字体类 */
+.num {
+  font-family: var(--font-family-number);
+  font-feature-settings: "tnum" 1;
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

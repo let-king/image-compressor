@@ -1,0 +1,34 @@
+{
+  "$schema": "https://allayer.dev/schema/skill.v1.json",
+  "id": "responsive-layout",
+  "type": "skill",
+  "name": "Responsive Layout",
+  "version": "1.0.0",
+  "summary": "用于实现和检查响应式布局",
+  "description": "帮助在移动优先原则下完成页面布局与断点适配。",
+  "tags": ["responsive", "layout", "ui"],
+  "source": { "type": "builtin", "package": "@allayer/core", "version": "1.0.0" },
+  "targets": ["frontend-web"],
+  "frameworks": ["vue3", "react"],
+  "status": "stable",
+  "recommendedAgents": ["frontend-implementer", "ui-system-enforcer"],
+  "inputs": [
+    { "name": "layoutGoal", "type": "string", "required": true, "description": "页面或模块的布局目标" }
+  ],
+  "outputs": [
+    { "name": "implementation", "type": "code", "description": "响应式实现代码" },
+    { "name": "reviewNotes", "type": "markdown", "description": "响应式检查说明" }
+  ],
+  "workflow": [
+    "识别页面主内容层级",
+    "优先实现移动端布局",
+    "补充平板和桌面断点",
+    "检查溢出、换行、间距和点击区域",
+    "输出最终实现与检查说明"
+  ],
+  "constraints": [
+    "必须采用移动优先",
+    "必须遵守项目 spacing 规范",
+    "不得破坏组件一致性"
+  ]
+}

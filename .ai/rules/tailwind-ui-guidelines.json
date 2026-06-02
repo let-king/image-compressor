@@ -1,0 +1,49 @@
+{
+  "$schema": "https://allayer.dev/schema/ruleset.v1.json",
+  "id": "tailwind-ui-guidelines",
+  "type": "ruleset",
+  "name": "Tailwind UI Guidelines",
+  "version": "1.0.0",
+  "summary": "TailwindCSS UI 实现规范",
+  "description": "约束使用 TailwindCSS 实现 UI 时的间距、层级、排版与响应式一致性。",
+  "tags": ["tailwindcss", "ui", "design-system"],
+  "source": { "type": "builtin", "package": "@allayer/core", "version": "1.0.0" },
+  "dependsOn": ["frontend-base"],
+  "targets": ["frontend-web"],
+  "frameworks": ["vue3", "react"],
+  "priority": 70,
+  "category": "ui",
+  "status": "stable",
+  "rules": [
+    {
+      "id": "spacing-scale",
+      "title": "间距体系",
+      "level": "required",
+      "instruction": "间距遵循 4px / 8px 基础刻度，使用 Tailwind 间距 token（p-2、gap-4 等），禁止随意的任意值。"
+    },
+    {
+      "id": "type-scale",
+      "title": "字号层级",
+      "level": "recommended",
+      "instruction": "使用统一的字号层级（text-sm/base/lg/xl...），保证排版层级清晰一致。"
+    },
+    {
+      "id": "color-tokens",
+      "title": "颜色层级",
+      "level": "required",
+      "instruction": "颜色使用主题 token / 语义类（primary、muted、destructive 等），禁止硬编码十六进制颜色。"
+    },
+    {
+      "id": "radius-shadow",
+      "title": "圆角与阴影体系",
+      "level": "recommended",
+      "instruction": "卡片与浮层使用统一的圆角与阴影 token，保持视觉一致。"
+    },
+    {
+      "id": "mobile-first",
+      "title": "移动优先与断点",
+      "level": "required",
+      "instruction": "默认编写移动端样式，再用 sm/md/lg/xl 断点向上叠加，遵循移动优先策略。"
+    }
+  ]
+}

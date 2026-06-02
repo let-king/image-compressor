@@ -1,0 +1,35 @@
+{
+  "$schema": "https://allayer.dev/schema/preset.v1.json",
+  "id": "frontend-vue",
+  "type": "preset",
+  "name": "Frontend Vue Preset",
+  "version": "1.0.0",
+  "summary": "适用于 Vue 3 + TypeScript + Tailwind 的前端项目",
+  "tags": ["vue3", "frontend"],
+  "source": { "type": "builtin", "package": "@allayer/core", "version": "1.0.0" },
+  "targets": ["frontend-web"],
+  "frameworks": ["vue3"],
+  "status": "stable",
+  "includes": {
+    "rulesets": [
+      "frontend-base",
+      "vue3-composition-rules",
+      "tailwind-ui-guidelines",
+      "code-review-checklist"
+    ],
+    "agents": ["frontend-implementer", "ui-system-enforcer", "code-reviewer"],
+    "skills": ["build-component", "responsive-layout", "review-vue-code"]
+  },
+  "defaults": {
+    "adapters": ["generic", "claude-compatible", "cursor-compatible"],
+    "outputs": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      "AI_RULES.md",
+      "docs/ai/project-context.md",
+      "docs/ai/frontend-rules.md",
+      "docs/ai/ui-rules.md",
+      "docs/ai/review-rules.md"
+    ]
+  }
+}

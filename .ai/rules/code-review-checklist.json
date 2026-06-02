@@ -1,0 +1,54 @@
+{
+  "$schema": "https://allayer.dev/schema/ruleset.v1.json",
+  "id": "code-review-checklist",
+  "type": "ruleset",
+  "name": "Code Review Checklist",
+  "version": "1.0.0",
+  "summary": "代码评审检查清单",
+  "description": "提供统一的代码评审标准，覆盖可读性、性能、无障碍、边界条件、类型安全与复用性。",
+  "tags": ["review", "quality"],
+  "source": { "type": "builtin", "package": "@allayer/core", "version": "1.0.0" },
+  "targets": ["frontend-web"],
+  "frameworks": ["vue3", "react"],
+  "priority": 60,
+  "category": "review",
+  "status": "stable",
+  "rules": [
+    {
+      "id": "readability",
+      "title": "可读性",
+      "level": "required",
+      "instruction": "命名清晰、控制流直观，复杂逻辑配有必要注释说明意图而非复述代码。"
+    },
+    {
+      "id": "performance",
+      "title": "性能",
+      "level": "recommended",
+      "instruction": "避免不必要的重渲染与重复计算，关注大列表、深拷贝与昂贵副作用。"
+    },
+    {
+      "id": "accessibility",
+      "title": "无障碍",
+      "level": "recommended",
+      "instruction": "交互元素具备可访问语义（aria、label、焦点管理、键盘可达）。"
+    },
+    {
+      "id": "edge-conditions",
+      "title": "边界条件",
+      "level": "required",
+      "instruction": "检查空值、错误、加载、极端输入等边界条件是否被妥善处理。"
+    },
+    {
+      "id": "type-safety",
+      "title": "类型安全",
+      "level": "required",
+      "instruction": "禁止滥用 any，公共 API 与组件 props 必须有明确类型。"
+    },
+    {
+      "id": "reusability",
+      "title": "组件复用性",
+      "level": "recommended",
+      "instruction": "评估组件是否过度耦合、能否合理复用，避免不必要的重复实现。"
+    }
+  ]
+}

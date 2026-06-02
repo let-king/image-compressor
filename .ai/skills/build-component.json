@@ -1,0 +1,33 @@
+{
+  "$schema": "https://allayer.dev/schema/skill.v1.json",
+  "id": "build-component",
+  "type": "skill",
+  "name": "Build Component",
+  "version": "1.0.0",
+  "summary": "根据需求生成符合规范的组件",
+  "description": "在遵守 props / state / style 规范的前提下生成可维护、可复用的组件。",
+  "tags": ["component", "implementation"],
+  "source": { "type": "builtin", "package": "@allayer/core", "version": "1.0.0" },
+  "targets": ["frontend-web"],
+  "frameworks": ["vue3", "react"],
+  "status": "stable",
+  "recommendedAgents": ["frontend-implementer"],
+  "inputs": [
+    { "name": "spec", "type": "string", "required": true, "description": "组件需求描述" }
+  ],
+  "outputs": [
+    { "name": "component", "type": "code", "description": "组件实现代码" }
+  ],
+  "workflow": [
+    "明确组件职责与 props 接口",
+    "确定内部状态与派生状态",
+    "实现结构与样式（遵守 UI 规范）",
+    "处理 loading / empty / error 边界状态",
+    "补充类型定义"
+  ],
+  "constraints": [
+    "props 必须有明确类型",
+    "遵守项目命名与样式规范",
+    "组件职责保持单一"
+  ]
+}

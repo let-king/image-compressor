@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-06-02T07:33:13.736Z",
+  "manifestVersion": "1.0.0",
+  "files": [
+    "CLAUDE.md",
+    "AGENTS.md",
+    "AI_RULES.md",
+    "docs/ai/project-context.md",
+    "docs/ai/frontend-rules.md",
+    "docs/ai/ui-rules.md",
+    "docs/ai/review-rules.md"
+  ],
+  "resourceSnapshot": {
+    "rulesets": 4,
+    "agents": 3,
+    "skills": 3
+  }
+}

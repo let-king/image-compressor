@@ -1,0 +1,64 @@
+{
+  "$schema": "https://allayer.dev/schema/manifest.v1.json",
+  "version": "1.0.0",
+  "project": {
+    "name": "image-compressor",
+    "type": "frontend-web",
+    "framework": "vue3",
+    "language": "typescript",
+    "styling": [
+      "tailwindcss"
+    ],
+    "platform": [
+      "web"
+    ]
+  },
+  "preset": "frontend-vue",
+  "resources": {
+    "rulesets": [
+      "frontend-base",
+      "vue3-composition-rules",
+      "tailwind-ui-guidelines",
+      "code-review-checklist"
+    ],
+    "agents": [
+      "frontend-implementer",
+      "ui-system-enforcer",
+      "code-reviewer"
+    ],
+    "skills": [
+      "build-component",
+      "responsive-layout",
+      "review-vue-code"
+    ]
+  },
+  "adapters": {
+    "targets": [
+      "generic",
+      "claude-compatible",
+      "cursor-compatible"
+    ],
+    "outputs": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      "AI_RULES.md",
+      "docs/ai/project-context.md",
+      "docs/ai/frontend-rules.md",
+      "docs/ai/ui-rules.md",
+      "docs/ai/review-rules.md"
+    ]
+  },
+  "packages": [
+    {
+      "name": "@allayer/core",
+      "version": "1.0.0",
+      "source": "builtin"
+    }
+  ],
+  "settings": {
+    "autoSync": true,
+    "mergeStrategy": "append",
+    "preferRootFiles": true,
+    "includeHumanReadableDocs": true
+  }
+}
